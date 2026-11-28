@@ -37,7 +37,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">cards</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.9.0.9003</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.9.0.9004</span>
       </span>
     </div>
 
@@ -136,11 +136,11 @@ first port of call should be to see if it has already been implemented
 in {cardx}. You can find the full list of available functions <a href="https://insightsengineering.github.io/cardx/main/reference/index.html" class="external-link">here</a>.</p>
 <p>Consider a simple t-test comparing the mean age (<code>AGE</code>)
 across two treatments arms (<code>ARM</code>). In {cardx} we have the
-function <code><a href="https://rdrr.io/pkg/cardx/man/ard_stats_t_test.html" class="external-link">cardx::ard_stats_t_test()</a></code></p>
+function <code><a href="https://pharmaverse.github.io/cardx/latest-tag/reference/ard_stats_t_test.html" class="external-link">cardx::ard_stats_t_test()</a></code></p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">cards</span><span class="fu">::</span><span class="va"><a href="../reference/adam.html">ADSL</a></span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">ARM</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Xanomeline High Dose"</span>, <span class="st">"Xanomeline Low Dose"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">cardx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cardx/man/ard_stats_t_test.html" class="external-link">ard_stats_t_test</a></span><span class="op">(</span>by <span class="op">=</span> <span class="va">ARM</span>, variables <span class="op">=</span> <span class="va">AGE</span><span class="op">)</span></span>
+<span>  <span class="fu">cardx</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cardx/latest-tag/reference/ard_stats_t_test.html" class="external-link">ard_stats_t_test</a></span><span class="op">(</span>by <span class="op">=</span> <span class="va">ARM</span>, variables <span class="op">=</span> <span class="va">AGE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># An ARD data frame: 14 × 9</span></span></span>
 <span><span class="co">#&gt;    group1 variable context  stat_name stat_label stat                    fmt_fun</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;named list&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;named&gt;</span></span></span>

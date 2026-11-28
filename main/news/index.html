@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">cards</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.9.0.9003</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.9.0.9004</span>
       </span>
     </div>
 
@@ -76,9 +76,13 @@
     </div>
 
     <div class="section level2">
-<h2 class="page-header" data-toc-text="0.9.0.9003" id="cards-0909003">cards 0.9.0.9003<a class="anchor" aria-label="anchor" href="#cards-0909003"></a></h2>
+<h2 class="page-header" data-toc-text="0.9.0.9004" id="cards-0909004">cards 0.9.0.9004<a class="anchor" aria-label="anchor" href="#cards-0909004"></a></h2>
 <div class="section level3">
-<h3 id="bug-fixes-0-9-0-9003">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-9-0-9003"></a></h3>
+<h3 id="new-features-and-functions-0-9-0-9004">New Features and Functions<a class="anchor" aria-label="anchor" href="#new-features-and-functions-0-9-0-9004"></a></h3>
+<ul><li>Added <code><a href="../reference/complete_ard_hierarchical.html">complete_ard_hierarchical()</a></code> to add zero-count rows to <code><a href="../reference/ard_stack_hierarchical.html">ard_stack_hierarchical()</a></code> and <code><a href="../reference/ard_stack_hierarchical.html">ard_stack_hierarchical_count()</a></code> results for the level combinations that do not occur in the data, e.g. an SOC with no events. The expected combinations are passed as a data frame with columns named after the hierarchy variables. (<a href="https://github.com/pharmaverse/cards/issues/602" class="external-link">#602</a>, <a href="https://github.com/Melkiades" class="external-link">@Melkiades</a>)</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-9-0-9004">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-9-0-9004"></a></h3>
 <ul><li><p>Fixed a bug in <code><a href="../reference/get_ard_statistics.html">get_ard_statistics()</a></code> where the <code>.attributes</code> argument attached the values of the first columns of the ARD, rather than the values of the columns named in the argument. (<a href="https://github.com/pharmaverse/cards/issues/611" class="external-link">#611</a>, <a href="https://github.com/alanahjonas95" class="external-link">@alanahjonas95</a>)</p></li>
 <li><p>Fixed a bug in <code><a href="../reference/print.card.html">print.compare_ard()</a></code> where the rows present in <code>x</code> but not in <code>y</code> were announced and then not printed. (<a href="https://github.com/pharmaverse/cards/issues/605" class="external-link">#605</a>, <a href="https://github.com/malanbos" class="external-link">@malanbos</a>)</p></li>
 <li><p><code><a href="../reference/print.card.html">print.compare_ard()</a></code> now prints its tables through the ARD print method rather than coercing them with <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code>. Scalar list-column values (e.g. <code>group1_level</code>, <code>variable_level</code>, <code>stat</code>) are shown rather than collapsed, and long tables are truncated with the withheld row count reported in the footer. (<a href="https://github.com/pharmaverse/cards/issues/605" class="external-link">#605</a>)</p></li>

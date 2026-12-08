@@ -95,6 +95,21 @@ All new functions to create ARDs will live in the [{cardx}](https://github.com/i
 
 In the {cards} package we soft deprecate for 6 months, then warn for an additional 6 months, then defunct for 6 more months for a total of 18 months.
 
+## Versioning and releases
+
+Do not edit the `Version` field in `DESCRIPTION` in a pull request. While the package
+is on a development version (e.g. `0.9.0.9000`), the `bump-dev-version` workflow runs
+`usethis::use_version("dev")` on every push to `main` and commits the increment.
+
+Releases are run by the maintainer with [usethis](https://usethis.r-lib.org):
+
+1. `usethis::use_release_issue()` opens a GitHub issue with the release checklist; follow it.
+2. `usethis::use_version()` sets the release version (the dev bump skips release versions).
+3. `devtools::submit_cran()`.
+4. After CRAN acceptance, `usethis::use_github_release()` tags and publishes the GitHub
+   release, which rebuilds the pkgdown site.
+5. `usethis::use_dev_version(push = TRUE)` returns `main` to a development version.
+
 ## Code of Conduct
 
 Please note that the cards project is released with a

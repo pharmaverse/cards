@@ -59,8 +59,16 @@ test_that("tidy_as_ard() works", {
     ignore_attr = TRUE
   )
 
+  # the estimate is found with `uniroot()` (tolerance ~1e-4), so its trailing digits
+  # can differ across R versions. Compare with a tolerance rather than snapshotting.
+  expected_stats <- list(
+    estimate = 1.956055,
+    p.value = 0.4726974,
+    method = "Fisher's Exact Test for Count Data"
+  )
+
   # function works when `fun_args_to_record` argument is not passed.
-  expect_snapshot(
+  ard <-
     tidy_as_ard(
       lst_tidy =
         eval_capture_conditions(
@@ -72,13 +80,13 @@ test_that("tidy_as_ard() works", {
       formals = formals(stats::fisher.test),
       passed_args = list(),
       lst_ard_columns = list(context = "fishertest", group1 = "am", variable = "vs")
-    ) |>
-      as.data.frame() |>
-      dplyr::select(c(group1, variable, stat))
-  )
+    )
+  expect_equal(unlist(ard$group1), rep("am", 3L))
+  expect_equal(unlist(ard$variable), rep("vs", 3L))
+  expect_equal(get_ard_statistics(ard, .column = "stat"), expected_stats, tolerance = 1e-3, ignore_attr = TRUE)
 
   # function works when `formals` argument is not passed.
-  expect_snapshot(
+  ard <-
     tidy_as_ard(
       lst_tidy =
         eval_capture_conditions(
@@ -89,8 +97,8 @@ test_that("tidy_as_ard() works", {
         c("estimate", "p.value", "conf.low", "conf.high", "method", "alternative"),
       passed_args = list(),
       lst_ard_columns = list(context = "fishertest", group1 = "am", variable = "vs")
-    ) |>
-      as.data.frame() |>
-      dplyr::select(c(group1, variable, stat))
-  )
+    )
+  expect_equal(unlist(ard$group1), rep("am", 3L))
+  expect_equal(unlist(ard$variable), rep("vs", 3L))
+  expect_equal(get_ard_statistics(ard, .column = "stat"), expected_stats, tolerance = 1e-3, ignore_attr = TRUE)
 })

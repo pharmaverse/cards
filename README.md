@@ -69,7 +69,7 @@ summarize t-tests, Wilcoxon Rank-Sum tests, regression models, and more.
 ## Getting Started
 
 Review the [Getting
-Started](https://pharmaverse.github.io/cards//main/articles/getting-started.html)
+Started](https://pharmaverse.github.io/cards/articles/getting-started.html)
 page for examples using ARDs to calculate statistics to later include in
 tables.
 

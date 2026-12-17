@@ -53,9 +53,10 @@ get_ard_stat_string <- function(x,
   }
 
   # subset the ARD and apply the formatting functions --------------------------
+  # filter first so the formatting functions are only applied to the rows needed
   ard_subset <- x |>
-    apply_fmt_fun() |>
-    dplyr::filter(...)
+    dplyr::filter(...) |>
+    apply_fmt_fun()
 
   # each statistic in the pattern must be in exactly one row -------------------
   n_rows <- vapply(stat_names, function(nm) sum(ard_subset$stat_name %in% nm), integer(1L))
